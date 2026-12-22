@@ -1,0 +1,243 @@
+table 'players_main players'
+	lineageTag: 7c1df159-7e7b-4661-980f-b293f05b04dd
+
+	column playerid
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 033f4119-218b-41f7-8a1e-ee762f4cca9a
+		summarizeBy: none
+		sourceColumn: playerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthyear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: a58a815f-f7fd-4280-a0d4-958d7d3e4c74
+		summarizeBy: sum
+		sourceColumn: birthyear
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthmonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e3af3e66-dc04-4700-9304-198249b60b41
+		summarizeBy: sum
+		sourceColumn: birthmonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthday
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e392d2a9-2cf2-4158-a6e9-a3c49d599a93
+		summarizeBy: sum
+		sourceColumn: birthday
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthcountry
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 455b3931-d406-4807-9757-47178879a03b
+		summarizeBy: none
+		sourceColumn: birthcountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthstate
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 083002a9-b406-4e3b-9c27-53099761abb5
+		summarizeBy: none
+		sourceColumn: birthstate
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthcity
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 48e1bee6-e447-4d16-88f8-2d7bc2a05426
+		summarizeBy: none
+		sourceColumn: birthcity
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathyear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 65455a6d-1793-4b2e-b70e-3b4156432245
+		summarizeBy: sum
+		sourceColumn: deathyear
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathmonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1f95a61e-d028-4459-9752-0a743afbdcee
+		summarizeBy: sum
+		sourceColumn: deathmonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathday
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2526602c-9252-4a85-8bb6-3d5b8ceac107
+		summarizeBy: sum
+		sourceColumn: deathday
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathcountry
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 8dab3fce-4319-4333-a613-e80ec0a78855
+		summarizeBy: none
+		sourceColumn: deathcountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathstate
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5d8c5598-3856-4161-8ca8-085f4e4d8968
+		summarizeBy: none
+		sourceColumn: deathstate
+
+		annotation SummarizationSetBy = Automatic
+
+	column deathcity
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3e37b0e9-56f0-43e4-a570-809eef0e5074
+		summarizeBy: none
+		sourceColumn: deathcity
+
+		annotation SummarizationSetBy = Automatic
+
+	column namefirst
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f58483d2-3bcc-4cd7-8b58-ca480f326d7b
+		summarizeBy: none
+		sourceColumn: namefirst
+
+		annotation SummarizationSetBy = Automatic
+
+	column namelast
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 76874f1e-0364-43b2-b71e-8ed5481a8bcd
+		summarizeBy: none
+		sourceColumn: namelast
+
+		annotation SummarizationSetBy = Automatic
+
+	column namegiven
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9edd49a4-f4d5-4a31-a16e-48a1e6f5c034
+		summarizeBy: none
+		sourceColumn: namegiven
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7b0926d6-01dc-48d9-9d4b-5ba8068f3d71
+		summarizeBy: sum
+		sourceColumn: weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column height
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 46d40bb6-3dc0-40e5-a095-65592091fbce
+		summarizeBy: sum
+		sourceColumn: height
+
+		annotation SummarizationSetBy = Automatic
+
+	column bats
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a8e47a10-1945-40a1-a81d-2220fd4bd5df
+		summarizeBy: none
+		sourceColumn: bats
+
+		annotation SummarizationSetBy = Automatic
+
+	column throws
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: dab7f7d9-b314-4dc2-aa52-d4c3d7755357
+		summarizeBy: none
+		sourceColumn: throws
+
+		annotation SummarizationSetBy = Automatic
+
+	column debut
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 355d22cc-a381-402c-a191-cd5f24c3249d
+		summarizeBy: none
+		sourceColumn: debut
+
+		annotation SummarizationSetBy = Automatic
+
+	column finalgame
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 18c4a381-dbf1-4237-9324-dd68401d6077
+		summarizeBy: none
+		sourceColumn: finalgame
+
+		annotation SummarizationSetBy = Automatic
+
+	column retroid
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a34c5fd7-e26f-469a-a9eb-d8a44974daca
+		summarizeBy: none
+		sourceColumn: retroid
+
+		annotation SummarizationSetBy = Automatic
+
+	column bbrefid
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f3a09142-9cf2-41c5-85c1-d09d1e4b0b02
+		summarizeBy: none
+		sourceColumn: bbrefid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'players_main players' = m
+		mode: directQuery
+		source =
+				let
+				  Source = PowerPlatform.Dataflows([]),
+				  #"Navigation 1" = Source{[Id = "Workspaces"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[workspaceId = "e5366826-3850-4343-9e45-a8aed321fd10"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[dataflowId = "46c971f9-93f1-4510-8e06-818e8eab310d"]}[Data],
+				  #"Navigation 4" = #"Navigation 3"{[entity = "players_main players", version = ""]}[Data]
+				in
+				  #"Navigation 4"
+
+	annotation PBI_ResultType = Table
+

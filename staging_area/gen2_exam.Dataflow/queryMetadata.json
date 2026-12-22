@@ -1,0 +1,56 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "gen2_exam",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "ad1d6089-8229-4241-9d7a-af0e9e99f32b",
+  "queriesMetadata": {
+    "players_main players": {
+      "queryId": "b007111d-a039-4b33-9c33-163cc199fd3b",
+      "queryName": "players_main players"
+    },
+    "salaries": {
+      "queryId": "942a1941-a8d5-4021-9ca3-06814ab0a6be",
+      "queryName": "salaries"
+    },
+    "school_details": {
+      "queryId": "3710cbd8-3472-4e14-a5d4-b7ef2a211963",
+      "queryName": "school_details"
+    },
+    "schools": {
+      "queryId": "4ac47cd8-4bcf-47ee-aef0-3f3c6b256fc1",
+      "queryName": "schools"
+    }
+  },
+  "connections": [
+    {
+      "path": "D:\\Analytics_Framework\\Sample_data\\From AdvancedSQL\\players\\players.csv",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"ad1d6089-8229-4241-9d7a-af0e9e99f32b\",\"DatasourceId\":\"e23253ca-51f1-4ad5-9c51-a7068ff801b9\"}"
+    },
+    {
+      "path": "D:\\Analytics_Framework\\Sample_data\\From AdvancedSQL\\players\\salaries.csv",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"ad1d6089-8229-4241-9d7a-af0e9e99f32b\",\"DatasourceId\":\"1ce57982-6897-4334-90a0-a65277e3944f\"}"
+    },
+    {
+      "path": "D:\\Analytics_Framework\\Sample_data\\From AdvancedSQL\\players\\school_details.csv",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"ad1d6089-8229-4241-9d7a-af0e9e99f32b\",\"DatasourceId\":\"1a8c4f94-7a99-4cea-a132-74139267944a\"}"
+    },
+    {
+      "path": "D:\\Analytics_Framework\\Sample_data\\From AdvancedSQL\\players\\schools.csv",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"ad1d6089-8229-4241-9d7a-af0e9e99f32b\",\"DatasourceId\":\"f17cc376-6044-4886-b70e-4f2d504c6342\"}"
+    },
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"e62aae63-3c73-4073-a7e7-e26f2b32fd14\",\"DatasourceId\":\"f80ccce7-d455-4057-95a6-dab6eb2e968b\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

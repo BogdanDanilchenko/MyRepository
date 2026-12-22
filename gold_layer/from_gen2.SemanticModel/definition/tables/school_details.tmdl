@@ -1,0 +1,63 @@
+table school_details
+	lineageTag: 0899cdb8-9224-4117-b8b0-6b736c7fec5e
+
+	column schoolID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5cb0870f-8e95-4ab0-9515-ca4033941ef8
+		summarizeBy: none
+		sourceColumn: schoolID
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_full
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 405d765f-13dc-4284-a7e7-06c765ac9301
+		summarizeBy: none
+		sourceColumn: name_full
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6e1c4875-8234-4c58-a45c-4f52866149f5
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: dfe97358-bdc8-4624-9b55-b2f2a35c3f90
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4126bddf-54dd-4bab-a766-597bd2699350
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition school_details = m
+		mode: import
+		source =
+				let
+				  Source = PowerPlatform.Dataflows([]),
+				  #"Navigation 1" = Source{[Id = "Workspaces"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[workspaceId = "e5366826-3850-4343-9e45-a8aed321fd10"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[dataflowId = "46c971f9-93f1-4510-8e06-818e8eab310d"]}[Data],
+				  #"Navigation 4" = #"Navigation 3"{[entity = "school_details", version = ""]}[Data],
+				  #"Removed other columns" = Table.SelectColumns(#"Navigation 4", {"schoolID", "name_full", "city", "state", "country"})
+				in
+				  #"Removed other columns"
+
+	annotation PBI_ResultType = Table
+
