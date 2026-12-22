@@ -1,0 +1,45 @@
+table schools
+	lineageTag: ac1f6deb-e65a-4b31-bd17-f92a4ef241fc
+
+	column playerID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d5672449-3b6a-4196-8857-1c2e110f76ab
+		summarizeBy: none
+		sourceColumn: playerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column schoolID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1aeacfb7-67d2-4908-bb81-71535bb6b8fe
+		summarizeBy: none
+		sourceColumn: schoolID
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 44db4be1-7729-4e1f-901d-57f033889a83
+		summarizeBy: none
+		sourceColumn: yearID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition schools = m
+		mode: import
+		source =
+				let
+				  Source = PowerPlatform.Dataflows([]),
+				  #"Navigation 1" = Source{[Id = "Workspaces"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[workspaceId = "e5366826-3850-4343-9e45-a8aed321fd10"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[dataflowId = "46c971f9-93f1-4510-8e06-818e8eab310d"]}[Data],
+				  #"Navigation 4" = #"Navigation 3"{[entity = "schools", version = ""]}[Data],
+				  #"Removed other columns" = Table.SelectColumns(#"Navigation 4", {"playerID", "schoolID", "yearID"})
+				in
+				  #"Removed other columns"
+
+	annotation PBI_ResultType = Table
+

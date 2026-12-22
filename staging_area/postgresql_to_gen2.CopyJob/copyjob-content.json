@@ -1,0 +1,63 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "PostgreSqlTable",
+      "connectionSettings": {
+        "type": "PostgreSql",
+        "externalReferences": {
+          "connection": "d0fe1130-d95c-4c0b-ba6e-bc60df2dbac7"
+        }
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "7e029ab3-945a-ae9b-4179-4e793b266602",
+          "endPoint": "q6kws2yz5ise3mrkwlqk4xap3i-ezudnzkqhbbuhhsfvcxngip5ca.datawarehouse.fabric.microsoft.com"
+        },
+        "externalReferences": {
+          "connection": "eca7e5b0-6b63-476d-96a9-34a4c940803d"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "419becd3-cbae-431e-b059-7cef9dc82120",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "players_main",
+            "table": "players"
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "players_main",
+            "table": "players"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

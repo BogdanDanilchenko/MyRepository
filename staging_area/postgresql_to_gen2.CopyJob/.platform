@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "postgresql_to_gen2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d8d31457-75d6-ba7f-4830-1af3a0dfe325"
+  }
+}

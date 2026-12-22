@@ -1,0 +1,63 @@
+table salaries
+	lineageTag: b9f4608b-1fa3-4dd4-8be5-1b6548699b4f
+
+	column yearID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: fe2ea09b-47ad-4ebe-8935-bc9f13feb04f
+		summarizeBy: none
+		sourceColumn: yearID
+
+		annotation SummarizationSetBy = Automatic
+
+	column teamID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c107d174-fc3f-415d-b276-19ac85beac3a
+		summarizeBy: none
+		sourceColumn: teamID
+
+		annotation SummarizationSetBy = Automatic
+
+	column lgID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4b612a4d-79c6-4e4b-8f51-a6fad91255f6
+		summarizeBy: none
+		sourceColumn: lgID
+
+		annotation SummarizationSetBy = Automatic
+
+	column playerID
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2dbd1f58-99c2-4980-96fd-4516d3caef29
+		summarizeBy: none
+		sourceColumn: playerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 7ab3b6cd-64ac-4fca-bd98-c7d077eed5af
+		summarizeBy: none
+		sourceColumn: salary
+
+		annotation SummarizationSetBy = Automatic
+
+	partition salaries = m
+		mode: import
+		source =
+				let
+				  Source = PowerPlatform.Dataflows([]),
+				  #"Navigation 1" = Source{[Id = "Workspaces"]}[Data],
+				  #"Navigation 2" = #"Navigation 1"{[workspaceId = "e5366826-3850-4343-9e45-a8aed321fd10"]}[Data],
+				  #"Navigation 3" = #"Navigation 2"{[dataflowId = "46c971f9-93f1-4510-8e06-818e8eab310d"]}[Data],
+				  #"Navigation 4" = #"Navigation 3"{[entity = "salaries", version = ""]}[Data],
+				  #"Removed other columns" = Table.SelectColumns(#"Navigation 4", {"yearID", "teamID", "lgID", "playerID", "salary"})
+				in
+				  #"Removed other columns"
+
+	annotation PBI_ResultType = Table
+

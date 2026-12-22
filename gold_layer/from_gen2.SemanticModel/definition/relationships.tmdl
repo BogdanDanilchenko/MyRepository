@@ -1,0 +1,12 @@
+relationship 632ab316-04cf-ff98-da02-06b2ae4a60a7
+	fromColumn: salaries.playerID
+	toColumn: 'players_main players'.playerid
+
+relationship 0ab3f8ce-c747-58d6-75ed-360fa8959e6f
+	fromColumn: schools.schoolID
+	toColumn: school_details.schoolID
+
+relationship 7456ee0c-724c-0a33-8c44-d7f0d2bcf501
+	fromColumn: schools.playerID
+	toColumn: 'players_main players'.playerid
+
